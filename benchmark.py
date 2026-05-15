@@ -63,6 +63,9 @@ def load_models(target_id: str, draft_id: str):
     )
     draft.eval()
 
+    target = torch.compile(target, mode="reduce-overhead")
+    draft = torch.compile(draft, mode="reduce-overhead")
+
     log.info(f"Models loaded. Device: {DEVICE}")
     return tokenizer, target, draft
 
